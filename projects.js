@@ -1,0 +1,19 @@
+export const WEB = [
+ {id:'devconnect',name:'DevConnect',d:'Developer social network: profiles with skills, post feed, follow and unfollow, developer search.',t:['React','Node.js','Express'],live:'https://devconnect-mkp1.onrender.com',code:'https://github.com/sandeep-136/devconnect'},
+ {id:'placement-tracker',name:'Placement Tracker',d:'Job-application board with Applied, Interview and Offer stages, search and deadlines, backed by a server.',t:['Web app','Backend'],live:'https://placement-tracker-ofa8.onrender.com',code:'https://github.com/sandeep-136/placement-tracker'},
+ {id:'splitledger',name:'SplitLedger',d:'Shared-expense splitter with equal, exact and percent splits and a settle-up list. Tested with 12 automated tests.',t:['Python','FastAPI','SQLite'],live:'https://splitledger-6t6s.onrender.com/#2fjyddvt',code:'https://github.com/sandeep-136/splitledger'},
+ {id:'shortly',name:'Shortly',d:'URL shortener with custom links and click analytics by device and referrer. 17 automated tests.',t:['Python','FastAPI','SQLite'],live:'https://shortly-9jm7.onrender.com',code:'https://github.com/sandeep-136/shortly'},
+ {id:'gitpulse',name:'GitPulse',d:'Analytics for any public GitHub username: language mix, top repositories and recent activity.',t:['Python','FastAPI','SQLite'],live:'https://gitpulse-mpgw.onrender.com',code:'https://github.com/sandeep-136/gitpulse'},
+ {id:'devtoolbox',name:'DevToolbox',d:'Eight developer utilities, including Base64, hashing, UUID, JWT decoder and JSON formatter, each with an API.',t:['JavaScript','APIs'],live:'https://devtoolbox-0s49.onrender.com',code:'https://github.com/sandeep-136/devtoolbox'},
+ {id:'inkwell',name:'Inkwell',d:'Markdown notes app with live preview, auto-save, search, export and dark and light themes.',t:['JavaScript'],live:'https://inkwell-6fjn.onrender.com',code:'https://github.com/sandeep-136/inkwell'},
+ {id:'palette-lab',name:'Palette Lab',d:'Colour palette tool: generate, lock colours, contrast check and CSS export.',t:['JavaScript'],live:'https://palette-lab.onrender.com',code:'https://github.com/sandeep-136/palette-lab'},
+ {id:'briefly',name:'Briefly',d:'In-browser text summarizer with a length slider and scored keywords.',t:['JavaScript'],live:'https://briefly-xadg.onrender.com',code:'https://github.com/sandeep-136/briefly'},
+];
+export const ML = [
+ {id:'ascent',name:'Ascent',d:'Career assistant: daily priority plan from deadlines, applications and interviews, JD-to-resume matching, tracking and interview practice. Public demo uses sample data.',t:['Python','FastAPI','LLM-ready'],live:'https://ascent-0fud.onrender.com',code:'https://github.com/sandeep-136/ascent'},
+ {id:'fake-job-detector',name:'Fake Job Posting Detector',d:'Classifier for fake job postings: real dataset cleaning, model training and model comparison.',t:['Python','Machine learning'],code:'https://github.com/sandeep-136/fake-job-detector'},
+ {id:'handwritten-digit-recognizer',name:'Handwritten Digit Recognizer',d:'Machine learning project that recognizes handwritten digits.',t:['Python','Machine learning'],code:'https://github.com/sandeep-136/handwritten-digit-recognizer'},
+ {id:'movie-recommendation',name:'Movie Recommendation System',d:'Recommender that suggests movies.',t:['Python','Machine learning'],code:'https://github.com/sandeep-136/movie-recommendation-system'},
+];
+export const GALLERY = ['devconnect','placement-tracker','ascent','splitledger','gitpulse','shortly','devtoolbox','inkwell','palette-lab','briefly'];
+export const SKILLS = [['React','a'],['Node.js','a'],['Express','a'],['JavaScript','a'],['FastAPI','a'],['SQLite','a'],['Tailwind CSS','a'],['HTML and CSS','a'],['Python','b'],['Machine learning','b'],['Model training','b'],['Data cleaning','b'],['LLM APIs','b'],['AI agents','b'],['Git and GitHub','a'],['REST APIs','a']];
