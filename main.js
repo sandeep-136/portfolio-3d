@@ -113,7 +113,7 @@ SKILLS.forEach(([t,k],i)=>{const s=pill(t,k),a=i/SKILLS.length*Math.PI*2; s.posi
 const gallery=new THREE.Group(); scene.add(gallery);
 const planes=[]; const loader=new THREE.TextureLoader();
 GALLERY.forEach((id,i)=>{
-  const a=i/GALLERY.length*Math.PI*2, R=mobile()?7.5:8.5;
+  const a=i/GALLERY.length*Math.PI*2, R=mobile()?9.5:8.5;
   const g=new THREE.Group();
   const tex=loader.load(`assets/shots/${id}.jpg`); tex.colorSpace=THREE.SRGBColorSpace;
   const pl=new THREE.Mesh(new THREE.PlaneGeometry(3.6,2.25),new THREE.MeshBasicMaterial({map:tex,toneMapped:false,fog:false}));
@@ -190,9 +190,11 @@ function frame(){
   heroGroup.visible=heroW>.001||p<.2;
   mouseLight.position.set(camera.position.x+mx*6,camera.position.y+my*4,camera.position.z-3);
   skillRing.rotation.y=t*.18; skillRing.children.forEach((s,i)=>{s.position.y=((i%4)-1.5)*1.2+Math.sin(t+i)*.15;});
-  gallery.rotation.y=-t*.05; gallery.visible=scroll>gsR[0]-.03&&scroll<gsR[1]+.03; skillRing.visible=scroll>ksR[0]-.03&&scroll<ksR[1]+.03;
+  { const u=Math.min(1,Math.max(0,(scroll-gsR[0])/Math.max(.001,gsR[1]-gsR[0])))*6; const k=Math.floor(Math.min(u,5.999)), f=u-k; gallery.rotation.y=-(k+smooth(.5,1,f))*(Math.PI*2/GALLERY.length)-Math.sin(t*.3)*.02; }
+  gallery.visible=scroll>gsR[0]-.03&&scroll<gsR[1]+.03; skillRing.visible=scroll>ksR[0]-.03&&scroll<ksR[1]+.03;
   planes.forEach(pl=>{const g=pl.userData.group; g.lookAt(gallery.position); const target=(hovered===pl)?1.12:1; g.scale.setScalar(g.scale.x+(target-g.scale.x)*.15);});
   shapes.forEach(m=>{m.rotation.x+=m.userData.sx*dt;m.rotation.y+=m.userData.sy*dt;m.position.y=m.userData.y0+Math.sin(t*.6+m.userData.ph)*.5;});
+  if(gallery.visible&&touchOnly){ let best=null,bd=9; planes.forEach(pl=>{pl.getWorldPosition(tmp); tmp.project(camera); if(tmp.z<1&&Math.abs(tmp.x)<bd){bd=Math.abs(tmp.x);best=pl;}}); hovered=bd<.35?best:null; nameEl.textContent=hovered?byId[hovered.userData.id].name+' (tap to open)':'\u00a0'; }
   renderer.render(scene,camera);
   requestAnimationFrame(frame);
 }
