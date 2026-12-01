@@ -144,3 +144,11 @@ body.calm #curs,body.calm #sel,body.calm #intro{display:none}
 .hchips .a{border-color:var(--red);color:var(--red)}.hchips .b{border-color:#38bdf8;color:#38bdf8}
 
 section[id]{scroll-margin-top:84px}#top{scroll-margin-top:0}
+
+.lead{color:var(--mu);max-width:62ch;margin:6px 0 18px}
+.hk{margin:10px 0 16px}.hk h3,.concept h3{margin:0 0 6px;font-size:19px}
+.hk .org{font-family:var(--mono);font-size:12px;color:#b9b9c0}.hk .focus{font-size:14px}
+.status{margin-top:12px!important;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card2);font-size:14px;color:#d6d6db!important}
+.status span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#8d8d96;margin-bottom:2px}
+.status.s-ok{border-color:#2e6b4c}.status.s-ok span{color:#6fd39b}.status.s-tbc span{color:#e0b44c}
+.concept{border-style:dashed}.concept .big{margin:2px 0 8px}
