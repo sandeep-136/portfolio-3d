@@ -15,5 +15,5 @@ export const PROJECTS = [
  {id:'palette-lab',track:'web',name:'Palette Lab',d:'Colour palette tool: generate, lock colours, check contrast and export CSS.',t:['JavaScript'],more:['Generate palettes and lock colours you like','Contrast check','CSS export'],live:'https://palette-lab.onrender.com',code:'https://github.com/sandeep-136/palette-lab'},
  {id:'briefly',track:'web',name:'Briefly',d:'In-browser text summarizer with a length slider and scored keywords.',t:['JavaScript'],more:['Runs in the browser','Length slider and keywords with scores'],live:'https://briefly-xadg.onrender.com',code:'https://github.com/sandeep-136/briefly'},
 ];
-export const SHOTS=new Set(['devconnect','placement-tracker','splitledger','shortly','gitpulse','devtoolbox','inkwell','palette-lab','briefly','ascent','anomalylens','ticketsort','ticketsort']);
-export const GALLERY = ['devconnect','placement-tracker','ascent','anomalylens','splitledger','gitpulse','shortly','devtoolbox','inkwell','palette-lab','briefly'];
+export const SHOTS=new Set(['devconnect','placement-tracker','splitledger','shortly','gitpulse','devtoolbox','inkwell','palette-lab','briefly','ascent','anomalylens','ticketsort']);
+export const GALLERY = ['devconnect','placement-tracker','ascent','anomalylens','ticketsort','splitledger','gitpulse','shortly','devtoolbox','inkwell','palette-lab','briefly'];
