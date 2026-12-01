@@ -12,10 +12,10 @@ const mobile=()=>innerWidth<700;
 /* ---------- cards, filters, dialog ---------- */
 const cardsEl=$('#cards');
 PROJECTS.forEach(p=>{
-  const b=document.createElement('button'); b.type='button'; b.className='pc reveal'; b.dataset.t=p.track; b.dataset.id=p.id;
+  const b=document.createElement('article'); b.className='pc reveal'; b.dataset.t=p.track; b.dataset.id=p.id;
   const shot=SHOTS.has(p.id)?`<img src="assets/shots/${p.id}.jpg" alt="Screenshot of ${p.name}" loading="lazy" width="960" height="600">`:`<div class="ph" aria-hidden="true">${p.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</div>`;
-  b.innerHTML=`<div class="shot">${shot}<span class="badge">${p.track==='web'?'Full-stack':'AI / ML'}</span></div><div class="body"><h4>${p.name}</h4><p>${p.d}</p><div class="tech">${p.t.map(t=>`<span>${t}</span>`).join('')}</div><span class="more">Details &rarr;</span></div>`;
-  b.addEventListener('click',()=>openProject(p.id));
+  b.innerHTML=`<button type="button" class="pc-main" aria-label="Case study: ${p.name}"><div class="shot">${shot}<span class="badge">${p.track==='web'?'Full-stack':'AI / ML'}</span></div><div class="body"><h4>${p.name}</h4><p>${p.d}</p><div class="tech">${p.t.map(t=>`<span>${t}</span>`).join('')}</div><span class="more">Case study &rarr;</span></div></button><div class="pc-links">${p.live?`<a class="btn primary" href="${p.live}" target="_blank" rel="noopener">Live demo</a>`:''}${p.code?`<a class="btn" href="${p.code}" target="_blank" rel="noopener">GitHub</a>`:''}</div>`;
+  b.querySelector('.pc-main').addEventListener('click',()=>openProject(p.id));
   if(!touchOnly&&!reduce){
     b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`;});
     b.addEventListener('pointerleave',()=>{b.style.transform='';});
@@ -29,12 +29,19 @@ document.querySelectorAll('.f').forEach(f=>f.addEventListener('click',()=>{
   const t=f.dataset.f; cardsEl.querySelectorAll('.pc').forEach(c=>{c.classList.toggle('hide',t!=='all'&&c.dataset.t!==t); c.classList.add('in');});
 }));
 const dlg=$('#dlg');
-function openProject(id){
+const EVID=/automated tests?|held-out|cross-validation|confusion matrix|precision|recall|benchmark|per-class/i;
+function openProject(id,fromHash){
   const p=byId[id]; if(!p) return;
   const shot=SHOTS.has(id)?`<div class="d-shot"><img src="assets/shots/${id}.jpg" alt="Screenshot of ${p.name}"></div>`:'';
-  $('#dlg-body').innerHTML=`${shot}<div class="d-body"><p class="eyebrow">${p.track==='web'?'Full-stack web':'AI / ML'}</p><h3 id="dlg-title">${p.name}</h3><p>${p.d}</p><div class="tech">${p.t.map(t=>`<span>${t}</span>`).join('')}</div><ul>${p.more.map(m=>`<li>${m}</li>`).join('')}</ul>${p.note?`<p class="d-note">${p.note}</p>`:''}<div class="d-links">${p.live?`<a class="btn primary" href="${p.live}" target="_blank" rel="noopener">Open live demo</a>`:''}<a class="btn" href="${p.code}" target="_blank" rel="noopener">View source</a></div></div>`;
+  const built=p.more.filter(m=>!EVID.test(m)), checks=p.more.filter(m=>EVID.test(m));
+  const sec=(h,body)=>body?`<h4 class="cs-h">${h}</h4>${body}`:'';
+  const ul=a=>a.length?`<ul>${a.map(m=>`<li>${m}</li>`).join('')}</ul>`:'';
+  $('#dlg-body').innerHTML=`${shot}<div class="d-body"><p class="eyebrow">Case study &middot; ${p.track==='web'?'Full-stack web':'AI / ML'}</p><h3 id="dlg-title">${p.name}</h3>${sec('What it does',`<p>${p.d}</p>`)}${sec('Built with',`<div class="tech">${p.t.map(t=>`<span>${t}</span>`).join('')}</div>`)}${sec('What was built',ul(built))}${sec('Checks and limits',ul(checks)+(p.note?`<p class="d-note">${p.note}</p>`:''))}<div class="d-links">${p.live?`<a class="btn primary" href="${p.live}" target="_blank" rel="noopener">Live demo</a>`:''}${p.code?`<a class="btn" href="${p.code}" target="_blank" rel="noopener">GitHub</a>`:''}</div></div>`;
   if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+  if(!fromHash) history.replaceState(null,'','#p-'+id);
 }
+dlg.addEventListener('close',()=>{ if(location.hash.startsWith('#p-')) history.replaceState(null,'',location.pathname+location.search+'#work'); });
+if(location.hash.startsWith('#p-')) setTimeout(()=>openProject(location.hash.slice(3),true),400);
 dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
