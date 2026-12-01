@@ -1,6 +1,8 @@
 // "Ask Sandeep": retrieval over this page's own content. No server, no API key, no generated text.
 import {PROJECTS} from './projects.js';
 
+const API = 'https://ask-sandeep-api.onrender.com';
+const NOT_FOUND_MSG = "I can only answer from what is on this portfolio: projects, skills, education, internships, hackathons, certificates, the research paper and contact details. I could not find that here.";
 const clean = s => s.replace(/\s+/g, ' ').trim();
 const textOf = el => { const out = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) out.push(n.nodeValue); return clean(out.join(' ')).replace(/ ([.,;:])/g,'$1'); };
 const STOP = new Set('a an and are as at be by can do does for from has have he her him his how i in is it its me my of on or our she so that the their them they this to was we were what when where which who whom why will with you your tell about give show please sandeep sagar'.split(' '));
@@ -76,6 +78,9 @@ function score(q, c, ix){
   return s;
 }
 
+function candidates(q, chunks, ix){
+  return chunks.map(c=>({c, s:score(q,c,ix)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,6);
+}
 function answer(q, chunks, ix){
   const low = q.toLowerCase();
   const ml = PROJECTS.filter(p=>p.track==='ml').map(p=>p.name), web = PROJECTS.filter(p=>p.track!=='ml').map(p=>p.name);
@@ -104,7 +109,7 @@ function mount(){
   const panel = document.createElement('section');
   panel.id='ask-panel'; panel.className='ask-panel'; panel.hidden=true; panel.setAttribute('aria-label','Ask Sandeep');
   panel.innerHTML = '<div class="ask-head"><b>Ask Sandeep</b><button type="button" class="ask-x" aria-label="Close chat">Close</button></div>'+
-    '<p class="ask-note">Answers are taken word for word from this portfolio. No generated text, nothing is stored.</p>'+
+    '<p class="ask-note">Answers use only the text of this portfolio. Your question and the matching portfolio text are sent to Google Gemini (free tier). If AI is unavailable, the matching text is shown as it is. Nothing is stored here.</p>'+
     '<div class="ask-log" role="log" aria-live="polite"></div><div class="ask-chips"></div>'+
     '<form class="ask-form"><input type="text" name="q" autocomplete="off" maxlength="200" placeholder="Ask about projects, skills, papers..." aria-label="Your question"><button type="submit">Ask</button></form>';
   document.body.append(fab, panel);
@@ -116,12 +121,32 @@ function mount(){
       refs.forEach(([l,h],i)=>{ if(i) r.append(' · '); const a=document.createElement('a'); a.href=h; a.textContent=l; a.addEventListener('click',()=>toggle(false)); r.append(a); }); d.append(r); }
     log.append(d); log.scrollTop = log.scrollHeight; return d;
   };
-  const ask = q => {
-    q = q.trim(); if (!q) return;
+  let warmed = false; const warm = () => { if (!warmed) { warmed = true; fetch(API + '/health', {mode:'cors'}).catch(()=>{}); } };
+  const local = q => { const a = answer(q, chunks, ix); if (a) bubble('bot', a.text, a.refs); else bubble('bot', NOT_FOUND_MSG); };
+  let busy = false;
+  const ask = async q => {
+    q = q.trim(); if (!q || busy) return;
     bubble('me', q);
-    const a = answer(q, chunks, ix);
-    if (a) bubble('bot', a.text, a.refs);
-    else bubble('bot', "I can only answer from what is on this portfolio: projects, skills, education, internships, hackathons, certificates, the research paper and contact details. I could not find that here.");
+    const listIntent = /\b(all|list|which|what|how many)\b.*\bprojects\b|\bwhat has (he|sandeep) (built|made)\b|^projects\??$|hackathon.*\b(all|list|which|what|how many)\b|\b(all|list|which|what|how many)\b.*hackathon/i.test(q);
+    const cand = candidates(q, chunks, ix);
+    if (listIntent || !cand.length || q.length > 200) return local(q);
+    busy = true; const wait = bubble('bot', 'Thinking...'); wait.classList.add('ask-wait');
+    try {
+      const ctrl = new AbortController(); const to = setTimeout(()=>ctrl.abort(), 28000);
+      const r = await fetch(API + '/ask', {method:'POST', mode:'cors', headers:{'content-type':'application/json'}, signal: ctrl.signal,
+        body: JSON.stringify({q, ctx: cand.map(x=>({t:x.c.title.slice(0,120), x:x.c.text.slice(0,1800)}))})});
+      clearTimeout(to);
+      if (!r.ok) throw new Error('status ' + r.status);
+      const d = await r.json(); wait.remove();
+      if (!d.answer) throw new Error('empty');
+      if (!d.grounded) bubble('bot', NOT_FOUND_MSG);
+      else { const seen = new Set(); const refs = []; for (const x of cand.slice(0,3)) { const k = x.c.anchor+x.c.label; if (!seen.has(k)) { seen.add(k); refs.push([x.c.label+' section', x.c.anchor]); } }
+        const m = bubble('bot', d.answer, refs); m.classList.add('ask-ai'); const tag = document.createElement('p'); tag.className='ask-ref'; tag.textContent='AI summary of the sections above, written by Gemini.'; m.append(tag); }
+    } catch (e) {
+      wait.remove(); local(q);
+      const n = document.createElement('p'); n.className='ask-ref'; n.textContent='AI answers are unavailable right now, so this is the matching portfolio text.'; log.lastChild.append(n);
+    }
+    busy = false;
   };
   const chips = ['What projects has he built?','Tell me about the research paper','Which hackathons are listed?','What are his AI/ML skills?','Is HaqHisaab built?','How can I contact him?'];
   for (const c of chips) { const b = document.createElement('button'); b.type='button'; b.textContent=c; b.addEventListener('click',()=>ask(c)); chipsEl.append(b); }
@@ -130,7 +155,7 @@ function mount(){
     if (open && !log.children.length) bubble('bot', "Hi. Ask me about Sandeep's projects, skills, papers, certificates or hackathons. I answer only from this page.");
     if (open) setTimeout(()=>input.focus(), 50);
   }
-  fab.addEventListener('click', ()=>toggle(panel.hidden));
+  fab.addEventListener('click', ()=>{ toggle(panel.hidden); warm(); });
   panel.querySelector('.ask-x').addEventListener('click', ()=>toggle(false));
   document.addEventListener('keydown', e=>{ if (e.key==='Escape' && !panel.hidden) toggle(false); });
   form.addEventListener('submit', e=>{ e.preventDefault(); const v = input.value; input.value=''; ask(v); });
