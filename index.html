@@ -18,7 +18,7 @@
 <header class="nav">
   <a href="#top" class="brand"><span class="logo">SS</span>SANDEEP.</a>
   <nav class="links" id="navlinks">
-    <a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#digitlab">Digit Lab</a><a href="#hackathons">Hackathons</a><a href="#experience">Experience</a><a href="#credentials">Certificates</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#digit-canvas">Digit Canvas</a><a href="#hackathons">Hackathons</a><a href="#experience">Experience</a><a href="#credentials">Certificates</a><a href="#contact">Contact</a>
     <button id="mode" type="button" aria-pressed="true" title="Switch between the 3D scene and a calmer page"><span class="dot"></span><span id="mode-label">3D on</span></button>
   </nav>
   <button id="menu" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
@@ -82,8 +82,8 @@
     <p class="note">Demo apps run on free hosting: the first load can take up to a minute while a service wakes up, and demo data can reset. All demo data is fictional.</p>
   </section>
 
-  <section id="digitlab" class="block">
-    <p class="eyebrow">// 04.50 SEC_DIGIT_LAB</p>
+  <section id="digit-canvas" class="block">
+    <p class="eyebrow">// 04.50 SEC_DIGIT_CANVAS</p>
     <h2 class="reveal">Draw a digit. Watch my CNN think.</h2>
     <p class="reveal lead">This is the real network from my <a href="https://github.com/sandeep-136/handwritten-digit-recognizer" target="_blank" rel="noopener">Handwritten Digit Recognizer</a> project, running inside your browser. No server, nothing is sent anywhere. It loads only when you tap.</p>
     <div class="dl reveal" id="dl">
@@ -102,7 +102,7 @@
           <div class="dl-bars" id="dl-bars"></div>
         </div>
         <div class="dl-see">
-          <p class="dl-lab">What the network sees: 28&times;28 input, then the 32 feature maps of its first layer, then its 128 hidden units</p>
+          <p class="dl-note">What the network sees: 28&times;28 input, then the 32 feature maps of its first layer, then its 128 hidden units</p>
           <div class="dl-viz"><canvas id="dl-in" width="28" height="28"></canvas><canvas id="dl-fm" width="208" height="104"></canvas></div>
           <canvas id="dl-hid" width="256" height="16"></canvas>
         </div>
@@ -205,6 +205,6 @@
 <script type="module" src="main.js"></script>
 <script src="fx.js" defer></script>
 <script type="module" src="ask.js"></script>
-<script src="digitlab.js" defer></script>
+<script src="digit-canvas.js" defer></script>
 </body>
 </html>

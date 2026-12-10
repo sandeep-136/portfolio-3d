@@ -1,7 +1,7 @@
-/* SearchLab engine - the same four rankers as the Python project, in plain JS.
+/* Rankwise engine - the same four rankers as the Python project, in plain JS.
    Numbers are float64 like NumPy's, and the page checks its own benchmark
    against the Python run shipped in the data file. */
-const SearchLab = (() => {
+const Rankwise = (() => {
   let D = null, STOP = null;
 
   function tokenize(text) {
@@ -182,4 +182,4 @@ const SearchLab = (() => {
   return api;
 })();
 
-if (typeof module !== "undefined") module.exports = SearchLab;
+if (typeof module !== "undefined") module.exports = Rankwise;

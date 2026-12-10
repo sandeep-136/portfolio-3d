@@ -28,7 +28,7 @@ function run() {
   if (!ready) return;
   const q = $("q").value.trim();
   if (!q) { $("out").innerHTML = '<p class="muted">Type a query first.</p>'; return; }
-  const hits = SearchLab.search(q, method, 8);
+  const hits = Rankwise.search(q, method, 8);
   if (!hits.length) {
     $("out").innerHTML = `<p class="muted">${LABEL[method]} found nothing for that query. Try different words, or another ranker.</p>`;
     return;
@@ -50,15 +50,15 @@ function renderMethods() {
 }
 
 function bench() {
-  const mine = SearchLab.benchmark();
-  const py = SearchLab.data.python_benchmark;
+  const mine = Rankwise.benchmark();
+  const py = Rankwise.data.python_benchmark;
   const wins = {};
   Object.keys(LABEL).forEach((m) => { wins[m] = 0; });
-  SearchLab.data.queries.forEach((row) => {
+  Rankwise.data.queries.forEach((row) => {
     const rel = {};
     Object.entries(row.rel).forEach(([d, g]) => { rel[Number(d)] = g; });
     const scores = Object.keys(LABEL).map((m) => {
-      const ranked = SearchLab.search(row.q, m, 10).map((h) => h.doc);
+      const ranked = Rankwise.search(row.q, m, 10).map((h) => h.doc);
       return [m, ranked];
     });
     // recompute per-query nDCG for the "best on" column
@@ -69,7 +69,7 @@ function bench() {
   const best = {};
   ["ndcg", "mrr", "recall"].forEach((k) => { best[k] = Math.max(...Object.values(mine).map((v) => v[k])); });
   $("bench").innerHTML = Object.entries(mine).map(([k, v]) => `<div class="bcard">
-      <p class="bname">${LABEL[k]}<span>best on ${wins[k]} of ${SearchLab.data.queries.length} queries</span></p>
+      <p class="bname">${LABEL[k]}<span>best on ${wins[k]} of ${Rankwise.data.queries.length} queries</span></p>
       <div class="bmetrics">
         <div class="${v.ndcg === best.ndcg ? "best" : ""}"><b>${v.ndcg.toFixed(3)}</b><span>nDCG@10</span></div>
         <div class="${v.mrr === best.mrr ? "best" : ""}"><b>${v.mrr.toFixed(3)}</b><span>MRR@10</span></div>
@@ -98,7 +98,7 @@ $("q").onkeydown = (e) => { if (e.key === "Enter") run(); };
 
 fetch("./static-data.json").then((r) => r.json()).then((data) => {
   data.tf_lookup = data.doc_terms.map((pairs) => new Map(pairs));
-  SearchLab.build(data);
+  Rankwise.build(data);
   ready = true;
   run();
   bench();
