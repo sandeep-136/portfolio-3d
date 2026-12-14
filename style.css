@@ -199,3 +199,11 @@ section[id]{scroll-margin-top:84px}#top{scroll-margin-top:0}
 @media(max-width:700px){.dl-main{grid-template-columns:1fr}#dl-cv{width:100%;height:auto;aspect-ratio:1}.dl-hint{width:100%;top:44%}}
 #digit-canvas .lead a{color:var(--red);text-underline-offset:3px}
 .dl-viz{flex-wrap:nowrap}#dl-in{width:88px;height:88px;flex:none}#dl-fm{flex:1;min-width:0;width:auto;max-width:208px;height:auto;aspect-ratio:2/1}
+
+/* Phone widths: the floating "Ask Sandeep" pill sits on top of card copy as the
+   grid scrolls under it, hiding the tag row. On phones it leaves the fixed
+   layer and sits in the flow after the footer, so it can never cover a card.
+   Desktop keeps the floating button. */
+@media (max-width:640px){
+  .ask-fab{position:static;right:auto;bottom:auto;left:auto;display:block;width:max-content;max-width:calc(100% - 28px);margin:22px auto 26px;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+}
