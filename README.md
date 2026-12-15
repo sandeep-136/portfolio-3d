@@ -4,7 +4,7 @@ The site that lists every project on my profile: an interactive 3D scene built w
 
 Live: https://portfolio-3d-pyzb.onrender.com/
 
-## What is in it
+## What it is
 
 - **3D scene** (`main.js`): an extruded background word, a ring of project screenshots, a scroll-driven camera path, and a static layout fallback when WebGL is unavailable. Decorative motion (intro, drifting cursor tags, selection box) is plain CSS and JS.
 - **Projects** (`projects.js`): one array holds every card: id, track, name, description, tech, longer notes, and links. Adding a project means adding one entry here plus a 960x600 preview in `assets/shots/`.
