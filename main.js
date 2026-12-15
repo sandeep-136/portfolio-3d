@@ -23,6 +23,9 @@ PROJECTS.forEach(p=>{
   cardsEl.append(b);
 });
 const count=t=>PROJECTS.filter(p=>t==='all'||p.track===t).length;
+/* hero numbers read from the project list, so they cannot go stale */
+$('#st-projects').textContent=count('all');
+$('#st-split').textContent=count('ml')+' / '+count('web');
 ['all','web','ml'].forEach(t=>$('#n-'+t).textContent=count(t));
 document.querySelectorAll('.f').forEach(f=>f.addEventListener('click',()=>{
   document.querySelectorAll('.f').forEach(x=>x.classList.toggle('on',x===f));
